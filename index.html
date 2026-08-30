@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <title>Smart Cane Pro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">SMART CANE PRO</span>
+        <h1>کنترل عصای هوشمند</h1>
+        <p>اتصال مستقیم موبایل به ESP32-CAM از طریق Bluetooth LE</p>
+      </div>
+      <button id="connectBtn" class="primary">اتصال به عصا</button>
+    </header>
+
+    <section id="statusCard" class="status-card offline">
+      <div class="status-dot"></div>
+      <div>
+        <strong id="connectionText">متصل نیست</strong>
+        <small id="deviceText">ESP32-CAM پیدا نشده</small>
+      </div>
+      <span id="bleSupport" class="badge">در حال بررسی</span>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">ULTRASONIC</span>
+            <h2>فاصله هشدار</h2>
+          </div>
+          <span class="value" id="distValue">100 cm</span>
+        </div>
+        <input id="dist" type="range" min="10" max="300" value="100">
+        <div class="range-labels"><span>10 cm</span><span>300 cm</span></div>
+        <button class="secondary send-setting" data-key="DIST" data-input="dist">اعمال فاصله</button>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">MICROPHONE</span>
+            <h2>آستانه صدا</h2>
+          </div>
+          <span class="value" id="soundValue">600</span>
+        </div>
+        <input id="sound" type="range" min="0" max="1023" value="600">
+        <div class="range-labels"><span>0</span><span>1023</span></div>
+        <button class="secondary send-setting" data-key="SOUND" data-input="sound">اعمال آستانه</button>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">VIBRATION</span>
+            <h2>مدت ویبره</h2>
+          </div>
+          <span class="value" id="vibeValue">600 ms</span>
+        </div>
+        <input id="vibe" type="range" min="50" max="5000" step="50" value="600">
+        <div class="range-labels"><span>50 ms</span><span>5000 ms</span></div>
+        <button class="secondary send-setting" data-key="VIBE" data-input="vibe">اعمال مدت ویبره</button>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">SPEAKER</span>
+            <h2>صدای هشدار</h2>
+          </div>
+          <span class="value" id="hornValue">25</span>
+        </div>
+        <input id="horn" type="range" min="0" max="10" value="8">
+        <div class="range-labels"><span>0</span><span>10</span></div>
+        <button class="secondary send-setting" data-key="HORN" data-input="horn">اعمال صدا</button>
+      </article>
+
+      <article class="card wide">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">SOS</span>
+            <h2>شماره تماس اضطراری</h2>
+          </div>
+        </div>
+        <input id="phone" class="text-input" inputmode="tel" placeholder="+989123456789" value="+989123456789">
+        <button class="secondary send-setting" data-key="PHONE" data-input="phone">ذخیره شماره</button>
+      </article>
+
+      <article class="card wide">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">QUICK COMMAND</span>
+            <h2>فرمان مستقیم</h2>
+          </div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick" data-command="DIST:100">فاصله ۱۰۰</button>
+          <button class="quick" data-command="DIST:150">فاصله ۱۵۰</button>
+          <button class="quick" data-command="DIST:200">فاصله ۲۰۰</button>
+          <button class="quick danger" data-command="VIBE:1000">ویبره ۱ ثانیه</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="log-card">
+      <div class="log-head">
+        <h2>گزارش ارتباط</h2>
+        <button id="clearLog" class="text-btn">پاک کردن</button>
+      </div>
+      <pre id="log"></pre>
+    </section>
+
+    <footer>
+      <span>Smart Cane Pro</span>
+      <span>BLE UUID: FFE0 / FFE1</span>
+    </footer>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="js/bluetooth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
